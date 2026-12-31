@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #141414;
+            color: white;
+            text-align: center;
+            margin: 0;
+        }
+
+        header {
+            background-color: #e50914;
+            padding: 20px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: #222;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        select, input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+        }
+
+        .screen {
+            background-color: white;
+            color: black;
+            padding: 10px;
+            margin: 25px auto;
+            width: 80%;
+            border-radius: 5px;
+        }
+
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            margin: 20px auto;
+            max-width: 350px;
+        }
+
+        .seat {
+            background-color: #555;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .seat:hover {
+            background-color: #888;
+        }
+
+        .seat.selected {
+            background-color: #28a745;
+        }
+
+        button {
+            background-color: #e50914;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        button:hover {
+            background-color: #b20710;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #00ff99;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    🎬 Movie Ticket Booking
+</header>
+
+<div class="container">
+
+    <h2>Book Your Movie Tickets</h2>
+
+    <label>Select Movie</label>
+    <select id="movie">
+        <option value="250">Avengers - ₹250</option>
+        <option value="200">Pushpa 2 - ₹200</option>
+        <option value="300">Avatar - ₹300</option>
+        <option value="180">KGF - ₹180</option>
+    </select>
+
+    <br>
+
+    <label>Select Date</label>
+    <input type="date" id="date">
+
+    <br>
+
+    <label>Select Show Time</label>
+    <select id="time">
+        <option>10:00 AM</option>
+        <option>1:00 PM</option>
+        <option>4:00 PM</option>
+        <option>7:00 PM</option>
+        <option>10:00 PM</option>
+    </select>
+
+    <h3>Select Your Seats</h3>
+
+    <div class="screen">
+        SCREEN
+    </div>
+
+    <div class="seats" id="seats"></div>
+
+    <h3>Selected Seats: <span id="count">0</span></h3>
+
+    <h3>Total Price: ₹<span id="total">0</span></h3>
+
+    <button onclick="bookTicket()">
+        Book Tickets
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+    const seatsContainer = document.getElementById("seats");
+
+    const movieSelect = document.getElementById("movie");
+
+    const count = document.getElementById("count");
+
+    const total = document.getElementById("total");
+
+    let selectedSeats = [];
+
+    // Create 30 seats
+    for (let i = 1; i <= 30; i++) {
+
+        const seat = document.createElement("div");
+
+        seat.classList.add("seat");
+
+        seat.innerText = i;
+
+        seat.addEventListener("click", function() {
+
+            seat.classList.toggle("selected");
+
+            if (selectedSeats.includes(i)) {
+
+                selectedSeats = selectedSeats.filter(
+                    seatNumber => seatNumber !== i
+                );
+
+            } else {
+
+                selectedSeats.push(i);
+
+            }
+
+            updatePrice();
+
+        });
+
+        seatsContainer.appendChild(seat);
+
+    }
+
+    // Calculate total price
+    function updatePrice() {
+
+        const ticketPrice = Number(movieSelect.value);
+
+        count.innerText = selectedSeats.length;
+
+        total.innerText = selectedSeats.length * ticketPrice;
+
+    }
+
+    movieSelect.addEventListener("change", updatePrice);
+
+    // Booking confirmation
+    function bookTicket() {
+
+        const movie = movieSelect.options[
+            movieSelect.selectedIndex
+        ].text;
+
+        const date = document.getElementById("date").value;
+
+        const time = document.getElementById("time").value;
+
+        if (date === "") {
+
+            alert("Please select a date");
+
+            return;
+
+        }
+
+        if (selectedSeats.length === 0) {
+
+            alert("Please select at least one seat");
+
+            return;
+
+        }
+
+        document.getElementById("result").innerHTML = `
+            <h3>Booking Confirmed!</h3>
+            <p>Movie: ${movie}</p>
+            <p>Date: ${date}</p>
+            <p>Time: ${time}</p>
+            <p>Seats: ${selectedSeats.join(", ")}</p>
+            <p>Total Amount: ₹${total.innerText}</p>
+        `;
+
+    }
+
+</script>
+
+</body>
+</html>
